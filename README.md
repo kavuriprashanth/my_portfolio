@@ -1,52 +1,61 @@
-# 🚀 Prashanth Kumar Kavuri | Portfolio
+# Prashanth Kumar Kavuri — Portfolio
 
-A premium, high-impact personal portfolio website designed for AI/ML Engineers and Full-Stack Developers. This project showcases technical expertise through a modern, responsive, and aesthetically rich interface.
+Personal portfolio website for Prashanth Kumar Kavuri, a final-year B.Tech CSE (AI & ML) student at Marri Laxman Reddy Institute of Technology and Management, Hyderabad (2023–2027).
 
-![Portfolio Preview](https://img.shields.io/badge/Portfolio-Live-brightgreen?style=for-the-badge&logo=vercel)
-![Tech Stack](https://img.shields.io/badge/Tech-HTML5%20|%20CSS3%20|%20JS-blue?style=for-the-badge)
+**Portfolio:** https://www.prashanthkavuri.tech/  
+**GitHub:** https://github.com/kavuriprashanth  
+**LinkedIn:** https://www.linkedin.com/in/kavuriprashanth/  
+**Email:** prashanthkavuri786@gmail.com
 
-## 🎨 Design Philosophy
-This portfolio follows modern web design trends:
-- **Neon Accents & Dark Mode**: A sleek `#0b0b0f` background with `#00f0ff` (Cyan) and `#c18fff` (Purple) highlights.
-- **Glassmorphism**: UI components use translucent backgrounds with subtle blurs for a premium feel.
-- **Interactive UX**: Smooth scroll animations (AOS), hover effects, and a dynamic typing hero section.
+## About
 
-## 🛠️ Technical Arsenal
-- **Frontend**: HTML5, Vanilla CSS3 (Custom Design System), JavaScript (ES6+).
-- **Libraries**: [AOS (Animate On Scroll)](https://michalsnik.github.io/aos/) for entry animations.
-- **Visuals**: Custom AI-generated project mockups and FontAwesome icons.
+The site presents Prashanth's education, Java/full-stack development skills, Infosys Springboard Virtual Internship 7.0 experience, featured projects, certifications, and contact details. Current academic CGPA: 8.2/10.
 
-## 📁 Key Sections
-1. **Hero**: High-impact introduction with a dynamic typing effect for roles.
-2. **About**: Professional summary and key focus areas (Problem Solver, AI Driven, Full-Stack).
-3. **Skills**: Categorized technical arsenal (Programming, Frontend, Backend, AI & Data).
-4. **Projects**:
-    - **PRISM**: Conversational Data Intelligence (Natural Language to SQL).
-    - **Churn Prediction**: ML pipeline for telecom user retention.
-5. **Experience**: Professional timeline featuring AWS Virtual Internships.
-6. **Contact**: Fully responsive form and social integration (LinkedIn, GitHub).
+## Featured projects
 
-## 🚀 Getting Started
+### Traffic Route Optimization
+- React/Vite frontend with a FastAPI backend.
+- Uses Leaflet, OpenStreetMap, Stadia Maps, Valhalla, and OSRM fallback.
+- Compares Dijkstra, A*, classical genetic algorithm, QIGA, and QUBO on the Sioux Falls benchmark network.
+- Congestion estimates use deterministic BPR/heuristic calculations; this is not a live traffic feed or a trained XGBoost prediction system.
+- Repository: https://github.com/kavuriprashanth/Traffic-Route-Optimization
 
-### Local Development
-To run this project locally, simply clone the repo and use a local server:
+### Cloud Security Monitoring System — SentinelCore SecureOps
+- Java 17, Spring Boot, React, and PostgreSQL.
+- Session-based authentication, BCrypt password hashing, RBAC with 9 roles and 20 permissions, and centralized audit logging.
+- Repository: https://github.com/kavuriprashanth/Cloud-Security-Monitoring-System
+
+## Experience
+
+**Java Full Stack Developer Intern — Infosys Springboard Virtual Internship 7.0**  
+June 2026 – August 2026
+
+Resume-listed contributions include RBAC/JWT access control for 1,000+ users, testing and validating 20+ REST APIs, developing 15+ backend features/services with PostgreSQL, and a reported 20% improvement in data retrieval time.
+
+## Skills
+
+- **Languages:** Java, SQL, Python, JavaScript
+- **Frameworks & development:** Spring Boot, Spring Security, React.js, FastAPI, HTML5, CSS3, REST APIs
+- **Databases:** MySQL, PostgreSQL
+- **Tools:** Git, GitHub, VS Code, Docker
+- **Concepts:** OOP, DSA, RBAC, JWT
+
+## Certifications & award
+
+- Pearson MePro Level 10 — October 2026
+- NPTEL Programming in Java — 2025
+- AWS Academy Cloud Foundations — 2025
+- Google Student Ambassador
+
+## Run locally
+
+This is a static HTML, CSS, and JavaScript website. Clone the repository and serve the project directory with any local static HTTP server.
 
 ```bash
-# Clone the repository
 git clone https://github.com/kavuriprashanth/my_portfolio.git
-
-# Navigate to the folder
 cd my_portfolio
-
-# Run a local server (optional but recommended)
 npx http-server
-```
-
-## 📞 Contact
-- **Email**: [prashanthkavuri786@gmail.com](mailto:prashanthkavuri786@gmail.com)
-- **Phone**: +91 8498085542
-- **LinkedIn**: [Prashanth Kavuri](https://www.linkedin.com/in/kavuriprashanth/)
-- **GitHub**: [@kavuriprashanth](https://github.com/kavuriprashanth)
+``
 
 ---
-Designed and developed with ❤️ by **Prashanth Kumar Kavuri**.
+Designed and developed by Prashanth Kumar Kavuri.
