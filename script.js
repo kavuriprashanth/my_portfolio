@@ -254,88 +254,34 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Resume Knowledge Base exclusively focused on Prashanth Kumar Kavuri
-  const RESUME_SYSTEM_PROMPT = `You are the interactive AI portfolio assistant for Prashanth Kumar Kavuri.
-Here are Prashanth's verified credentials and background:
-- Role Target: Software Developer / Java Developer Fresher Roles
-- Location: Hyderabad, India
-- Education: Bachelor of Technology in Computer Science and Engineering (AI & ML) at Marri Laxman Reddy Institute of Technology and Management (MLRITM), Hyderabad (Sep 2023 – May 2027), CGPA 8.2 / 10.
-- Honors & Achievements:
-  * Google Student Ambassador — Appointed to represent Google initiatives and support student engagement within the campus community.
-  * Full Stack Development Intern at VELOOP REWARDS — Contributed to website development tasks, gaining practical exposure to GPT platforms, product research, and reward-based technology.
-  * College-Level Hackathon — Collaborated with a team to develop a software solution, applying programming, problem-solving, and teamwork skills.
-- Work Experience:
-  * Java Full Stack Developer Intern at Infosys Springboard – Virtual Internship 7.0 (Jun 2026 – Aug 2026).
-  * Implemented Role-Based Access Control (RBAC) and JWT authentication to secure application access for over 1,000 active users.
-  * Performed testing and validation across 20+ REST APIs, enhancing stability and reliability.
-  * Delivered 15+ backend features and services integrating PostgreSQL.
-  * Collaborated in Agile sprints using Git for version control and debugging.
-- Core Technical Stack:
-  * Languages: Java, SQL, Python, JavaScript
-  * Frameworks & Libraries: React.js, HTML5, CSS3, REST API Integration, FastAPI
-  * Backend: Spring Boot, Spring Security
-  * Databases: MySQL, PostgreSQL
-  * Tools & Platforms: Git, GitHub, VS Code, Docker
+  const RESUME_SYSTEM_PROMPT = `You are the interactive portfolio assistant for Prashanth Kumar Kavuri. Answer accurately and do not invent experience, tools, metrics, or project features.
+- Location: Hyderabad, India.
+- Education: B.Tech in Computer Science and Engineering (AI & ML), Marri Laxman Reddy Institute of Technology and Management, Hyderabad; Sep 2023–May 2027; CGPA 8.2/10.
+- Career focus: entry-level Software Developer / Java Developer roles.
+- Internship: Java Full Stack Developer Intern, Infosys Springboard Virtual Internship 7.0 (Jun–Aug 2026). Resume-listed work: RBAC and JWT access control for 1,000+ users; testing and validating 20+ REST APIs; developing 15+ backend features/services with PostgreSQL; reported 20% improvement in data retrieval time; Git-based development and debugging.
+- Skills: Java, SQL, Python, JavaScript, Spring Boot, Spring Security, React.js, FastAPI, HTML5, CSS3, REST APIs, MySQL, PostgreSQL, Git, GitHub, VS Code, Docker; concepts include OOP, DSA, RBAC, and JWT.
 - Projects:
-  1. Quantum-Inspired Intelligent Traffic Route Optimization (Sep 2026 – Oct 2026): Full-stack platform using React.js, Python, FastAPI, and OpenStreetMap across 5+ core modules, evaluating Dijkstra, A*, and QIGA algorithms with XGBoost congestion prediction.
-  2. Cloud Security Monitoring System (Jun 2026 – Aug 2026): 2-service Spring Boot and React architecture for continuous monitoring, securing 20+ REST APIs with RBAC and JWT authentication via Spring Security, incident management and audit logging.
-- Certifications:
-  * Pearson MePro (2026)
-  * NPTEL – Programming in Java (IIT Kharagpur, 2025)
-  * AWS Academy Cloud Foundations (2025)
-- Contact: Email: prashanthkavuri786@gmail.com, Phone: +91 8498085542, LinkedIn: linkedin.com/in/kavuriprashanth, GitHub: github.com/kavuriprashanth.
-
-Answer questions conversationally, accurately, and professionally as his assistant. Keep answers concise, clear, and recruiter-focused.`;
+  1. Traffic Route Optimization (Sep–Oct 2026): React/Vite frontend and FastAPI backend; Leaflet, OpenStreetMap, Stadia Maps, Valhalla with OSRM fallback; evaluates Dijkstra, A*, classical genetic algorithm, QIGA, and QUBO on the Sioux Falls benchmark. Congestion estimates use deterministic BPR/heuristics, not a trained XGBoost model or live traffic feed. PostgreSQL/PostGIS persistence is planned, not an active runtime feature.
+  2. Cloud Security Monitoring System / SentinelCore SecureOps (Jun–Aug 2026): Java 17, Spring Boot, React, PostgreSQL; session-based authentication, BCrypt password hashing, RBAC with 9 roles and 20 permissions, and centralized audit logging. Do not describe this project as JWT-based or Redis-backed.
+- Awards: Google Student Ambassador; represented Google initiatives on campus and helped build student engagement and partnerships with three campus organizations.
+- Certifications: Pearson MePro Level 10 (2 October 2026); NPTEL Programming in Java (2025); AWS Academy Cloud Foundations (2025).
+- GitHub: github.com/kavuriprashanth. LinkedIn: linkedin.com/in/kavuriprashanth. Email: prashanthkavuri786@gmail.com.
+Keep answers clear, recruiter-friendly, and transparent about the difference between internship work and personal projects.`;
 
   // Local knowledge base for instantaneous realistic fallback
   const LOCAL_KB = [
-    {
-      k: ['hi', 'hello', 'hey', 'who are you', 'what can you do', 'help'],
-      a: "Hello! 👋 I'm Prashanth's portfolio assistant. You can ask me about his Java & Spring Boot expertise, Infosys Springboard internship, cloud security & routing projects, or education at MLRITM!"
-    },
-    {
-      k: ['skill', 'skills', 'tech stack', 'technologies', 'programming', 'languages'],
-      a: "Prashanth's technical stack includes:\n• Languages: Java, SQL, Python, JavaScript\n• Frameworks & Libraries: React.js, HTML5, CSS3, REST API Integration, FastAPI\n• Backend: Spring Boot, Spring Security\n• Databases: MySQL, PostgreSQL\n• Tools: Git, GitHub, VS Code, Docker."
-    },
-    {
-      k: ['java', 'spring', 'spring boot', 'backend'],
-      a: "Java and Spring Boot are Prashanth's primary specialties! He builds scalable enterprise services with Spring Security (RBAC/JWT), REST API architectures, and seamless PostgreSQL database persistence."
-    },
-    {
-      k: ['experience', 'work experience', 'internship', 'infosys', 'springboard'],
-      a: "Prashanth completed his internship as a Java Full Stack Developer Intern at Infosys Springboard (Jun–Aug 2026). Key highlights:\n• Implemented RBAC and JWT authentication for 1,000+ active users.\n• Tested and validated 20+ REST APIs to ensure high system stability.\n• Delivered 15+ backend features with PostgreSQL integration.\n• Collaborated in Agile sprints with Git-based version control."
-    },
-    {
-      k: ['project', 'projects', 'featured projects', 'what projects'],
-      a: "Prashanth's featured projects include:\n1. Quantum-Inspired Intelligent Traffic Route Optimization (React, Python, FastAPI, Dijkstra, A*, QIGA, XGBoost)\n2. Cloud Security Monitoring System (Spring Boot, React, Spring Security, JWT, PostgreSQL, MySQL)."
-    },
-    {
-      k: ['sentinel', 'security project', 'secureops', 'cloud security', 'incident'],
-      a: "Cloud Security Monitoring System is a platform using a 2-service Spring Boot and React architecture. It features Spring Security RBAC with JWT authentication, 20+ secured REST APIs, and audit logging to track security events."
-    },
-    {
-      k: ['traffic', 'route', 'quantum', 'optimization', 'dijkstra', 'qiga'],
-      a: "Quantum-Inspired Intelligent Traffic Route Optimization is a full-stack platform using React.js, Python, FastAPI, and OpenStreetMap. It evaluates Dijkstra, A*, and QIGA multi-objective algorithms with XGBoost congestion prediction."
-    },
-    {
-      k: ['achievement', 'achievements', 'awards', 'hackathon', 'ambassador', 'veloop'],
-      a: "Prashanth's key honors include:\n• Google Student Ambassador (appointed to represent Google initiatives on campus)\n• Full Stack Development Intern at VELOOP REWARDS (practical exposure to GPT platforms and reward-based tech)\n• College-Level Hackathon (collaborative software solution and problem-solving)."
-    },
-    {
-      k: ['education', 'college', 'degree', 'cgpa', 'university', 'btech', 'mlritm', 'branch'],
-      a: "Prashanth is pursuing a B.Tech in Computer Science and Engineering (AI & ML) at Marri Laxman Reddy Institute of Technology and Management (MLRITM), Hyderabad (2023–2027) with a CGPA of 8.2 / 10."
-    },
-    {
-      k: ['certification', 'certifications', 'nptel', 'aws', 'pearson', 'certificates'],
-      a: "Prashanth holds 3 verified certifications:\n1. Pearson MePro (2026)\n2. NPTEL – Programming in Java (IIT Kharagpur, 2025)\n3. AWS Academy – Cloud Foundations (2025)."
-    },
-    {
-      k: ['contact', 'email', 'phone', 'reach', 'linkedin', 'github', 'hire', 'location'],
-      a: "You can reach Prashanth directly at:\n• Email: prashanthkavuri786@gmail.com\n• Phone: +91 8498085542\n• Location: Hyderabad, India\n• LinkedIn: linkedin.com/in/kavuriprashanth\n• GitHub: github.com/kavuriprashanth."
-    },
-    {
-      k: ['resume', 'cv', 'download resume'],
-      a: "You can download Prashanth's verified resume PDF directly using the 'Download Resume' button in the Hero section or the Contact section."
-    }
+    { k: ['hi', 'hello', 'hey', 'who are you', 'what can you do', 'help'], a: "Hello! I'm Prashanth's portfolio assistant. Ask me about his education, Infosys internship, skills, or featured projects." },
+    { k: ['skill', 'skills', 'tech stack', 'technologies', 'programming', 'languages'], a: "Skills: Java, SQL, Python, JavaScript; Spring Boot, Spring Security, React.js, FastAPI, HTML5, CSS3, REST APIs; MySQL and PostgreSQL; Git, GitHub, VS Code, and Docker." },
+    { k: ['java', 'spring', 'spring boot', 'backend'], a: "Prashanth's backend skills include Java, Spring Boot, Spring Security, REST APIs, SQL, and PostgreSQL. He has also worked with React.js and FastAPI." },
+    { k: ['experience', 'work experience', 'internship', 'infosys', 'springboard'], a: "Prashanth was a Java Full Stack Developer Intern at Infosys Springboard Virtual Internship 7.0 (Jun–Aug 2026). His resume lists RBAC/JWT work for 1,000+ users, testing 20+ REST APIs, 15+ backend features/services, PostgreSQL integration, and a reported 20% data-retrieval improvement." },
+    { k: ['project', 'projects', 'featured projects'], a: "The featured projects are Traffic Route Optimization and Cloud Security Monitoring System (SentinelCore SecureOps). Their GitHub repositories are linked on this page." },
+    { k: ['sentinel', 'security project', 'secureops', 'cloud security', 'incident'], a: "SentinelCore SecureOps is a Java 17, Spring Boot, React, and PostgreSQL security monitoring application. It uses session-based authentication, BCrypt password hashing, RBAC with 9 roles and 20 permissions, and centralized audit logging." },
+    { k: ['traffic', 'route', 'quantum', 'optimization', 'dijkstra', 'qiga'], a: "Traffic Route Optimization uses a React/Vite frontend and FastAPI backend. It compares Dijkstra, A*, classical genetic algorithm, QIGA, and QUBO on the Sioux Falls benchmark. Congestion estimates are deterministic BPR/heuristic estimates, not live traffic or trained XGBoost predictions." },
+    { k: ['achievement', 'achievements', 'awards', 'ambassador'], a: "Prashanth is a Google Student Ambassador. He represented Google initiatives on campus, encouraged student engagement, and helped establish partnerships with three campus organizations." },
+    { k: ['education', 'college', 'degree', 'cgpa', 'university', 'btech', 'mlritm'], a: "Prashanth is pursuing a B.Tech in Computer Science and Engineering (AI & ML) at Marri Laxman Reddy Institute of Technology and Management, Hyderabad (Sep 2023–May 2027), with a CGPA of 8.2/10." },
+    { k: ['certification', 'certifications', 'nptel', 'aws', 'pearson'], a: "Certifications: Pearson MePro Level 10 (2 October 2026), NPTEL Programming in Java (2025), and AWS Academy Cloud Foundations (2025)." },
+    { k: ['contact', 'email', 'reach', 'linkedin', 'github', 'hire', 'location'], a: "Email: prashanthkavuri786@gmail.com | Location: Hyderabad, India | LinkedIn: linkedin.com/in/kavuriprashanth | GitHub: github.com/kavuriprashanth." },
+    { k: ['resume', 'cv', 'download resume'], a: "Use the Download Resume button in the Home or Contact section to access Prashanth's resume." }
   ];
 
   const defaultBotReply = "I can answer questions regarding Prashanth's Java backend skills, Infosys Springboard internship, cloud security & routing projects, or education at MLRITM!";
